@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATC | Asistencia Técnica de Cómputo</title>
+
+    <!-- Fuentes profesionales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Íconos Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ========== RESET Y VARIABLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-rey: #00338D;
+            --azul-profundo: #001F5B;
+            --azul-medio: #0046B8;
+            --azul-claro: #5B9BD5;
+            --blanco: #FFFFFF;
+            --gris-fondo: #F4F7FC;
+            --gris-claro: #E9EDF5;
+            --gris-texto: #4A5568;
+            --gris-oscuro: #1E2A3A;
+            --negro-suave: #0F172A;
+            --sombra-suave: 0 4px 20px rgba(0, 0, 0, 0.05);
+            --sombra-media: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --sombra-fuerte: 0 20px 50px rgba(0, 0, 0, 0.12);
+            --borde-radius: 16px;
+            --transicion: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--blanco);
+            color: var(--gris-oscuro);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* ========== HEADER Y NAVEGACIÓN ========== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(0, 51, 141, 0.08);
+            z-index: 1000;
+            transition: box-shadow 0.4s ease, background 0.4s ease;
+        }
+
+        .header.activo {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .navbar {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 78px;
+        }
+
+        /* Logo completamente limpio, sin azul alrededor */
+        .logo-enlace {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-marco {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .logo-marco img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .logo-texto {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-nombre {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--negro-suave);
+            letter-spacing: -0.3px;
+        }
+
+        .logo-eslogan {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gris-texto);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        /* Navegación escritorio */
+        .menu-escritorio {
+            display: flex;
+            align-items: center;
+            gap: 38px;
+            list-style: none;
+        }
+
+        .menu-escritorio a {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--gris-texto);
+            transition: color 0.25s ease;
+            position: relative;
+            padding: 6px 0;
+        }
+
+        .menu-escritorio a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--azul-rey);
+            transition: width 0.3s ease;
+        }
+
+        .menu-escritorio a:hover,
+        .menu-escritorio a.enlace-activo {
+            color: var(--azul-rey);
+        }
+
+        .menu-escritorio a:hover::after,
+        .menu-escritorio a.enlace-activo::after {
+            width: 100%;
+        }
+
+        .boton-contacto {
+            background: var(--azul-rey);
+            color: #fff !important;
+            padding: 12px 26px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 14px rgba(0, 51, 141, 0.25);
+        }
+
+        .boton-contacto:hover {
+            background: var(--azul-medio);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(0, 51, 141, 0.35);
+        }
+
+        .boton-contacto::after {
+            display: none;
+        }
+
+        /* Botón hamburguesa */
+        .hamburguesa {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 46px;
+            height: 46px;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            z-index: 1001;
+            position: relative;
+        }
+
+        .hamburguesa span {
+            display: block;
+            width: 28px;
+            height: 2.5px;
+            background: var(--negro-suave);
+            border-radius: 4px;
+            transition: 0.3s ease;
+            margin: 4px 0;
+        }
+
+        .hamburguesa.activo span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .hamburguesa.activo span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburguesa.activo span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        /* Menú móvil */
+        .menu-movil {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 320px;
+            max-width: 85vw;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.08);
+            padding: 100px 36px 40px;
+            transition: right 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .menu-movil.activo {
+            right: 0;
+        }
+
+        .menu-movil a {
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--gris-oscuro);
+            padding: 14px 18px;
+            border-radius: 10px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .menu-movil a:hover,
+        .menu-movil a.enlace-activo {
+            background: var(--gris-claro);
+            color: var(--azul-rey);
+        }
+
+        .menu-movil .boton-contacto-movil {
+            background: var(--azul-rey);
+            color: #fff;
+            text-align: center;
+            margin-top: 16px;
+            font-weight: 600;
+            padding: 16px;
+            border-radius: 40px;
+        }
+
+        .fondo-oscuro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.35);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s, visibility 0.4s;
+        }
+
+        .fondo-oscuro.activo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            padding: 160px 32px 100px;
+            background: linear-gradient(135deg, #F4F7FC 0%, #FFFFFF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 90vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0,51,141,0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-contenido {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-texto {
+            flex: 1 1 400px;
+            max-width: 550px;
+        }
+
+        .hero-etiqueta {
+            display: inline-block;
+            background: rgba(0,51,141,0.08);
+            color: var(--azul-rey);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.8px;
+            margin-bottom: 24px;
+        }
+
+        .hero-texto h1 {
+            font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+            font-weight: 800;
+            color: var(--negro-suave);
+            margin-bottom: 20px;
+            line-height: 1.15;
+        }
+
+        .hero-texto h1 span {
+            color: var(--azul-rey);
+            position: relative;
+        }
+
+        .hero-texto p {
+            font-size: 1.1rem;
+            color: var(--gris-texto);
+            margin-bottom: 32px;
+            max-width: 460px;
+        }
+
+        .hero-botones {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .boton {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .boton-primario {
+            background: var(--azul-rey);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(0, 51, 141, 0.3);
+        }
+
+        .boton-primario:hover {
+            background: var(--azul-medio);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(0, 51, 141, 0.4);
+        }
+
+        .boton-secundario {
+            background: #fff;
+            color: var(--azul-rey);
+            border: 1px solid var(--gris-claro);
+        }
+
+        .boton-secundario:hover {
+            border-color: var(--azul-rey);
+            transform: translateY(-3px);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .hero-imagen {
+            flex: 1 1 360px;
+            max-width: 480px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-imagen .circulo {
+            width: 320px;
+            height: 320px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .hero-imagen i {
+            font-size: 7rem;
+            color: var(--azul-rey);
+            opacity: 0.9;
+        }
+
+        /* ========== SECCIONES GENERALES ========== */
+        .seccion {
+            padding: 90px 32px;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .encabezado-seccion {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .encabezado-seccion .etiqueta {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--azul-rey);
+            background: rgba(0,51,141,0.06);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .encabezado-seccion h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: var(--negro-suave);
+            margin-bottom: 12px;
+        }
+
+        .encabezado-seccion p {
+            color: var(--gris-texto);
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* Servicios */
+        #servicios {
+            background: var(--gris-fondo);
+        }
+
+        .grid-servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 28px;
+        }
+
+        .tarjeta-servicio {
+            background: #fff;
+            border-radius: var(--borde-radius);
+            padding: 36px 28px;
+            box-shadow: var(--sombra-suave);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .tarjeta-servicio:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sombra-fuerte);
+            border-color: rgba(0,51,141,0.1);
+        }
+
+        .tarjeta-servicio .icono {
+            width: 56px;
+            height: 56px;
+            background: var(--gris-claro);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: background 0.3s;
+        }
+
+        .tarjeta-servicio:hover .icono {
+            background: rgba(0,51,141,0.1);
+        }
+
+        .tarjeta-servicio .icono i {
+            font-size: 1.6rem;
+            color: var(--azul-rey);
+        }
+
+        .tarjeta-servicio h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--negro-suave);
+        }
+
+        .tarjeta-servicio p {
+            color: var(--gris-texto);
+            font-size: 0.95rem;
+        }
+
+        /* ========== SECCIÓN DE PRECIOS ========== */
+        #precios {
+            background: var(--blanco);
+        }
+
+        .grid-precios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .tarjeta-precio {
+            background: #fff;
+            border-radius: var(--borde-radius);
+            padding: 30px 24px;
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0,51,141,0.06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tarjeta-precio:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--sombra-fuerte);
+            border-color: rgba(0,51,141,0.2);
+        }
+
+        .tarjeta-precio .icono-precio {
+            width: 60px;
+            height: 60px;
+            background: var(--gris-claro);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .tarjeta-precio .icono-precio i {
+            font-size: 1.8rem;
+            color: var(--azul-rey);
+        }
+
+        .tarjeta-precio h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--negro-suave);
+        }
+
+        .tarjeta-precio .precio {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--azul-rey);
+            margin: 10px 0 6px;
+        }
+
+        .tarjeta-precio .precio span {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gris-texto);
+        }
+
+        .tarjeta-precio p {
+            color: var(--gris-texto);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .nota-precios {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: var(--gris-texto);
+            font-style: italic;
+        }
+
+        /* ¿Por qué ATC? */
+        #por-que {
+            background: var(--gris-fondo);
+        }
+
+        .beneficios-grid {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .beneficios-lista {
+            flex: 1 1 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .beneficio-item {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        .beneficio-item .icono-cuadro {
+            width: 48px;
+            height: 48px;
+            background: var(--gris-claro);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background 0.3s;
+        }
+
+        .beneficio-item:hover .icono-cuadro {
+            background: rgba(0,51,141,0.1);
+        }
+
+        .beneficio-item .icono-cuadro i {
+            font-size: 1.3rem;
+            color: var(--azul-rey);
+        }
+
+        .beneficio-item h4 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .beneficio-item p {
+            color: var(--gris-texto);
+            font-size: 0.9rem;
+        }
+
+        .tarjeta-destacada {
+            flex: 1 1 280px;
+            background: var(--azul-rey);
+            color: #fff;
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 51, 141, 0.3);
+        }
+
+        .tarjeta-destacada i {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+        }
+
+        .tarjeta-destacada h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .tarjeta-destacada p {
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Estadísticas */
+        .estadisticas {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .estadistica {
+            min-width: 130px;
+        }
+
+        .numero {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800;
+            font-size: 2.8rem;
+            color: var(--azul-rey);
+        }
+
+        .estadistica p {
+            color: var(--gris-texto);
+            font-weight: 500;
+        }
+
+        /* Contacto */
+        #contacto {
+            background: var(--blanco);
+        }
+
+        .contacto-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .contacto-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: var(--borde-radius);
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+            flex: 1 1 220px;
+            max-width: 280px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .contacto-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contacto-card i {
+            font-size: 2rem;
+            color: var(--azul-rey);
+            margin-bottom: 14px;
+        }
+
+        .contacto-card h4 {
+            margin-bottom: 6px;
+        }
+
+        .contacto-card a {
+            color: var(--azul-medio);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--negro-suave);
+            color: #a0aec0;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer .marca {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Animaciones */
+        @keyframes desvanecerArriba {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animar {
+            animation: desvanecerArriba 0.7s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hamburguesa {
+                display: flex;
+            }
+
+            .menu-escritorio {
+                display: none;
+            }
+
+            .hero-contenido {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-texto p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-botones {
+                justify-content: center;
+            }
+
+            .beneficios-grid {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 0 20px;
+            }
+            .logo-nombre {
+                font-size: 1.2rem;
+            }
+            .hero {
+                padding: 120px 20px 60px;
+            }
+            .hero-imagen .circulo {
+                width: 220px;
+                height: 220px;
+            }
+            .hero-imagen i {
+                font-size: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== CABECERA ==================== -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <!-- Logo sin azul alrededor -->
+            <a href="#inicio" class="logo-enlace">
+                <div class="logo-marco">
+                    <!-- ⚠️ Reemplaza la ruta por tu logo real (PNG, JPG, SVG) -->
+                    <img src="logo.png" alt="ATC Logo" id="logo-img">
+                </div>
+                <div class="logo-texto">
+                    <span class="logo-nombre">ATC</span>
+                    <span class="logo-eslogan">Asistencia Técnica de Cómputo</span>
+                </div>
+            </a>
+
+            <!-- Menú escritorio -->
+            <ul class="menu-escritorio">
+                <li><a href="#inicio" class="enlace-activo">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#precios">Precios</a></li>
+                <li><a href="#por-que">¿Por qué ATC?</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+
+            <!-- Hamburguesa -->
+            <button class="hamburguesa" id="hamburguesa" aria-label="Menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Fondo oscuro para móvil -->
+    <div class="fondo-oscuro" id="fondo-oscuro"></div>
+
+    <!-- Menú móvil -->
+    <div class="menu-movil" id="menu-movil">
+        <a href="#inicio" class="enlace-activo">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#precios">Precios</a>
+        <a href="#por-que">¿Por qué ATC?</a>
+        <a href="#contacto">Contacto</a>
+    </div>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="inicio">
+        <div class="hero-contenido">
+            <div class="hero-texto">
+                <span class="hero-etiqueta">Soporte Técnico Profesional</span>
+                <h1>Tu equipo en <span>manos expertas</span></h1>
+                <p>En ATC resolvemos cualquier falla de tu computadora con rapidez, honestidad y precios justos. Tecnología que funciona para ti.</p>
+                <div class="hero-botones">
+                    <a href="#contacto" class="boton boton-primario"><i class="fas fa-headset"></i> Consultar</a>
+                    <a href="#precios" class="boton boton-secundario">Ver Precios <i class="fas fa-tag"></i></a>
+                </div>
+            </div>
+            <div class="hero-imagen">
+                <div class="circulo">
+                    <i class="fas fa-laptop-medical"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICIOS ==================== -->
+    <section class="seccion" id="servicios">
+        <div class="contenedor">
+            <div class="encabezado-seccion">
+                <span class="etiqueta">Servicios</span>
+                <h2>Soluciones completas</h2>
+                <p>Desde mantenimiento hasta reparaciones avanzadas, cubrimos cada necesidad de tu equipo.</p>
+            </div>
+            <div class="grid-servicios">
+                <div class="tarjeta-servicio">
+                    <div class="icono"><i class="fas fa-broom"></i></div>
+                    <h3>Mantenimiento preventivo</h3>
+                    <p>Limpieza interna, cambio de pasta térmica y optimización del sistema.</p>
+                </div>
+                <div class="tarjeta-servicio">
+                    <div class="icono"><i class="fas fa-tools"></i></div>
+                    <h3>Reparación de hardware</h3>
+                    <p>Diagnóstico preciso y reemplazo de piezas dañadas.</p>
+                </div>
+                <div class="tarjeta-servicio">
+                    <div class="icono"><i class="fas fa-shield-virus"></i></div>
+                    <h3>Eliminación de virus</h3>
+                    <p>Desinfección profunda y protección de tus datos personales.</p>
+                </div>
+                <div class="tarjeta-servicio">
+                    <div class="icono"><i class="fas fa-window-restore"></i></div>
+                    <h3>Instalación de SO</h3>
+                    <p>Formateo e instalación limpia de Windows o Linux con drivers.</p>
+                </div>
+                <div class="tarjeta-servicio">
+                    <div class="icono"><i class="fas fa-network-wired"></i></div>
+                    <h3>Redes y WiFi</h3>
+                    <p>Configuración de routers y solución de problemas de conectividad.</p>
+                </div>
+                <div class="tarjeta-servicio">
+                    <div class="icono"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <h3>Respaldo y recuperación</h3>
+                    <p>Backup seguro y rescate de archivos importantes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRECIOS ==================== -->
+    <section class="seccion" id="precios">
+        <div class="contenedor">
+            <div class="encabezado-seccion">
+                <span class="etiqueta">Precios</span>
+                <h2>Lista de precios</h2>
+                <p>Precios transparentes y competitivos. El diagnóstico incluye una revisión completa de tu equipo.</p>
+            </div>
+            <div class="grid-precios">
+                <div class="tarjeta-precio">
+                    <div class="icono-precio"><i class="fas fa-stethoscope"></i></div>
+                    <h3>Diagnóstico</h3>
+                    <div class="precio">$100 <span>MXN</span></div>
+                    <p>Revisión completa del equipo, detección de fallas y presupuesto sin compromiso.</p>
+                </div>
+                <div class="tarjeta-precio">
+                    <div class="icono-precio"><i class="fas fa-broom"></i></div>
+                    <h3>Mantenimiento preventivo</h3>
+                    <div class="precio">$350 <span>MXN</span></div>
+                    <p>Limpieza interna, cambio de pasta térmica y optimización del sistema operativo.</p>
+                </div>
+                <div class="tarjeta-precio">
+                    <div class="icono-precio"><i class="fas fa-window-restore"></i></div>
+                    <h3>Formateo e instalación de SO</h3>
+                    <div class="precio">$400 <span>MXN</span></div>
+                    <p>Instalación limpia de Windows/Linux, drivers y programas esenciales.</p>
+                </div>
+                <div class="tarjeta-precio">
+                    <div class="icono-precio"><i class="fas fa-tools"></i></div>
+                    <h3>Reparación de hardware</h3>
+                    <div class="precio">Desde $250 <span>MXN</span></div>
+                    <p>Reemplazo de componentes dañados (pantalla, teclado, disco duro, etc.).</p>
+                </div>
+                <div class="tarjeta-precio">
+                    <div class="icono-precio"><i class="fas fa-shield-virus"></i></div>
+                    <h3>Eliminación de virus</h3>
+                    <div class="precio">$300 <span>MXN</span></div>
+                    <p>Desinfección profunda, instalación de antivirus y protección de datos.</p>
+                </div>
+                <div class="tarjeta-precio">
+                    <div class="icono-precio"><i class="fas fa-network-wired"></i></div>
+                    <h3>Configuración de red WiFi</h3>
+                    <div class="precio">$200 <span>MXN</span></div>
+                    <p>Instalación y configuración de router, repetidores y solución de conectividad.</p>
+                </div>
+                <div class="tarjeta-precio">
+                    <div class="icono-precio"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <h3>Respaldo y recuperación</h3>
+                    <div class="precio">Desde $500 <span>MXN</span></div>
+                    <p>Backup de archivos importantes o rescate de datos en discos dañados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ¿POR QUÉ ATC? ==================== -->
+    <section class="seccion" id="por-que">
+        <div class="contenedor">
+            <div class="encabezado-seccion">
+                <span class="etiqueta">Diferenciadores</span>
+                <h2>¿Por qué elegir ATC?</h2>
+                <p>No solo reparamos computadoras, brindamos confianza y resultados que duran.</p>
+            </div>
+            <div class="beneficios-grid">
+                <div class="beneficios-lista">
+                    <div class="beneficio-item">
+                        <div class="icono-cuadro"><i class="fas fa-bolt"></i></div>
+                        <div>
+                            <h4>Respuesta inmediata</h4>
+                            <p>Atendemos el mismo día, sin largas esperas.</p>
+                        </div>
+                    </div>
+                    <div class="beneficio-item">
+                        <div class="icono-cuadro"><i class="fas fa-medal"></i></div>
+                        <div>
+                            <h4>Garantía por escrito</h4>
+                            <p>Todos nuestros trabajos están respaldados.</p>
+                        </div>
+                    </div>
+                    <div class="beneficio-item">
+                        <div class="icono-cuadro"><i class="fas fa-hand-holding-heart"></i></div>
+                        <div>
+                            <h4>Atención personalizada</h4>
+                            <p>Te explicamos cada paso sin tecnicismos.</p>
+                        </div>
+                    </div>
+                    <div class="beneficio-item">
+                        <div class="icono-cuadro"><i class="fas fa-piggy-bank"></i></div>
+                        <div>
+                            <h4>Precios transparentes</h4>
+                            <p>Cotización clara, sin cargos ocultos.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tarjeta-destacada">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Técnicos Certificados</h3>
+                    <p>Más de 2 años de experiencia y 700 equipos reparados nos respaldan.</p>
+                </div>
+            </div>
+            <div class="estadisticas">
+                <div class="estadistica">
+                    <div class="numero" data-contador="700">0</div>
+                    <p>Equipos Reparados</p>
+                </div>
+                <div class="estadistica">
+                    <div class="numero" data-contador="90">0</div>
+                    <p>% Satisfacción</p>
+                </div>
+                <div class="estadistica">
+                    <div class="numero" data-contador="2">3</div>
+                    <p>Años de Experiencia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACTO ==================== -->
+    <section class="seccion" id="contacto">
+        <div class="contenedor">
+            <div class="encabezado-seccion">
+                <span class="etiqueta">Contacto</span>
+                <h2>Hablemos</h2>
+                <p>Estamos listos para ayudarte con cualquier problema técnico.</p>
+            </div>
+            <div class="contacto-cards">
+                <div class="contacto-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h4>Teléfono</h4>
+                    <p><a href="tel:+529981234567">+52 98 45 82 84 25</a></p>
+                </div>
+                <div class="contacto-card">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Correo</h4>
+                    <p><a href="mailto:asistenciadecomputoatc@gmail.com">asistenciadecomputo<br>atc@gmail.com</a></p>
+                </div>
+                <div class="contacto-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Ubicación</h4>
+                    <p>AV. 20 de Noviembre, CECyTE Cancun III</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <p>© <span id="anio"></span> <span class="marca">ATC Asistencia Técnica de Cómputo</span>. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // --- Elementos del DOM ---
+        const header = document.getElementById('header');
+        const hamburguesa = document.getElementById('hamburguesa');
+        const menuMovil = document.getElementById('menu-movil');
+        const fondoOscuro = document.getElementById('fondo-oscuro');
+        const enlacesMenu = document.querySelectorAll('.menu-movil a, .menu-escritorio a');
+        const contadores = document.querySelectorAll('[data-contador]');
+        const anioSpan = document.getElementById('anio');
+
+        // --- Año actual ---
+        anioSpan.textContent = new Date().getFullYear();
+
+        // --- Menú hamburguesa ---
+        function abrirMenu() {
+            menuMovil.classList.add('activo');
+            fondoOscuro.classList.add('activo');
+            hamburguesa.classList.add('activo');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarMenu() {
+            menuMovil.classList.remove('activo');
+            fondoOscuro.classList.remove('activo');
+            hamburguesa.classList.remove('activo');
+            document.body.style.overflow = '';
+        }
+
+        hamburguesa.addEventListener('click', () => {
+            if (menuMovil.classList.contains('activo')) {
+                cerrarMenu();
+            } else {
+                abrirMenu();
+            }
+        });
+
+        fondoOscuro.addEventListener('click', cerrarMenu);
+
+        // Cerrar menú al hacer clic en un enlace del móvil
+        enlacesMenu.forEach(enlace => {
+            enlace.addEventListener('click', () => {
+                if (window.innerWidth <= 900) {
+                    cerrarMenu();
+                }
+            });
+        });
+
+        // --- Sombra del header al hacer scroll ---
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                header.classList.add('activo');
+            } else {
+                header.classList.remove('activo');
+            }
+            actualizarEnlaceActivo();
+        });
+
+        // --- Resaltar enlace activo según la sección visible ---
+        function actualizarEnlaceActivo() {
+            const secciones = document.querySelectorAll('section[id]');
+            let idActual = '';
+            secciones.forEach(seccion => {
+                const top = seccion.offsetTop - 120;
+                if (window.scrollY >= top) {
+                    idActual = seccion.getAttribute('id');
+                }
+            });
+
+            enlacesMenu.forEach(enlace => {
+                enlace.classList.remove('enlace-activo');
+                if (enlace.getAttribute('href') === `#${idActual}`) {
+                    enlace.classList.add('enlace-activo');
+                }
+            });
+        }
+
+        // --- Animación de contadores con Intersection Observer ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const contador = entry.target;
+                    const objetivo = parseInt(contador.getAttribute('data-contador'));
+                    let actual = 0;
+                    const incremento = Math.ceil(objetivo / 60);
+                    const intervalo = setInterval(() => {
+                        actual += incremento;
+                        if (actual >= objetivo) {
+                            actual = objetivo;
+                            clearInterval(intervalo);
+                        }
+                        contador.textContent = actual + (objetivo === 98 ? '%' : '+');
+                    }, 30);
+                    observer.unobserve(contador);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        contadores.forEach(contador => observer.observe(contador));
+
+        // --- Ajuste en resize para evitar menú abierto al cambiar tamaño ---
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 900 && menuMovil.classList.contains('activo')) {
+                cerrarMenu();
+            }
+        });
+    </script>
+</body>
+</html>
